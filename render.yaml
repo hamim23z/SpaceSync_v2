@@ -12,3 +12,8 @@ services:
     plan: free
     healthCheckPath: /docs
     autoDeploy: true
+    envVars:
+      # Public Supabase bucket address, printed by datasets/upload_media.py, e.g.
+      # https://<project>.supabase.co/storage/v1/object/public/item-media
+      - key: MEDIA_BASE_URL
+        sync: false   # Render asks you for the value when you create the service

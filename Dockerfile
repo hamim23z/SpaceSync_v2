@@ -16,7 +16,7 @@ RUN pip install -r api/requirements.txt
 # Only what the API reads at runtime (see .dockerignore for what's left out).
 COPY api/ api/
 COPY environment/ environment/
-COPY datasets/catalog.py datasets/catalog.csv datasets/
+COPY datasets/catalog.py datasets/catalog.csv datasets/media_manifest.json* datasets/
 
 # Hosts like Render pass the port in $PORT; default to 8000 locally.
 CMD ["sh", "-c", "uvicorn api.layout_api:app --host 0.0.0.0 --port ${PORT:-8000}"]

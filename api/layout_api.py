@@ -1,3 +1,5 @@
+import json
+import os
 from collections import deque
 from pathlib import Path
 import numpy as np
@@ -26,15 +28,26 @@ MODEL_DIR = Path(__file__).resolve().parents[1] / "datasets" / "item_models"
 MODEL_DIR.mkdir(exist_ok=True)
 app.mount("/item-models", StaticFiles(directory=MODEL_DIR), name="item-models")
 
-def model_url(request: Request, item_id) -> str | None:
-    if (MODEL_DIR / f"{item_id}.glb").exists():
-        return f"{str(request.base_url).rstrip('/')}/item-models/{item_id}.glb"
+# On the hosted server the photos/models aren't on disk; they're in Supabase Storage.
+# MEDIA_BASE_URL is the public bucket address, and media_manifest.json (written by
+# datasets/upload_media.py) lists which items have a photo or a 3D model there.
+MEDIA_BASE_URL = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+MANIFEST = Path(__file__).resolve().parents[1] / "datasets" / "media_manifest.json"
+_media = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+REMOTE = {folder: set(ids) for folder, ids in _media.items()}
+
+def media_url(request: Request, item_id, local_dir: Path, route: str, folder: str, ext: str) -> str | None:
+    if (local_dir / f"{item_id}{ext}").exists():  # local file wins (development)
+        return f"{str(request.base_url).rstrip('/')}/{route}/{item_id}{ext}"
+    if MEDIA_BASE_URL and str(item_id) in REMOTE.get(folder, ()):
+        return f"{MEDIA_BASE_URL}/{folder}/{item_id}{ext}"
     return None
 
+def model_url(request: Request, item_id) -> str | None:
+    return media_url(request, item_id, MODEL_DIR, "item-models", "models", ".glb")
+
 def image_url(request: Request, item_id) -> str | None:
-    if (IMG_DIR / f"{item_id}.jpg").exists():
-        return f"{str(request.base_url).rstrip('/')}/item-images/{item_id}.jpg"
-    return None
+    return media_url(request, item_id, IMG_DIR, "item-images", "images", ".jpg")
 
 @app.get("/catalog")
 def catalog(request: Request, room_type: str):

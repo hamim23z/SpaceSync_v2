@@ -1,0 +1,12 @@
+# What the hosted API needs (no training extras like supersuit or ultralytics).
+# torch is installed separately in the Dockerfile from the CPU-only index (much smaller).
+fastapi
+uvicorn[standard]
+pandas
+numpy
+gymnasium
+pettingzoo
+stable-baselines3
+torchrl
+tensordict
+benchmarl

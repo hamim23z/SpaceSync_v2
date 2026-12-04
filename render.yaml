@@ -1,0 +1,14 @@
+# Render "Blueprint": tells Render how to run the API from this repo.
+# In Render: New > Blueprint > pick this GitHub repo. It builds the Dockerfile and gives
+# you a URL like https://spacesync-api.onrender.com. Put that URL in Vercel as
+# NEXT_PUBLIC_API_URL, then redeploy the frontend.
+services:
+  - type: web
+    name: spacesync-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Free plan: 512 MB memory and it sleeps after ~15 min idle (first request then takes ~1 min).
+    # If the logs show it running out of memory when loading the trained agent, switch to a paid plan.
+    plan: free
+    healthCheckPath: /docs
+    autoDeploy: true

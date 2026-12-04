@@ -1,0 +1,240 @@
+item_id,name,has_3d,clicked_3d_button,file,all_glb_urls
+70434311,BUSKBO,True,True,70434311.glb,https://web-api.ikea.com/sa/en/rotera/static/models/70434311-mini.glb
+40455649,BINGSTA,True,True,40455649.glb,https://web-api.ikea.com/dimma/assets/1.2/40455649/PS01_S01_NV01/rqp3/glb_draco/e4c19953821e29466667a88f55af373c-40455649_PS01_S01_NV01_RQP3_4.0.glb
+19241537,POÄNG,False,False,,
+29151296,SÖDERHAMN,False,False,,
+49151276,SÖDERHAMN,False,False,,
+69912770,TRYSIL,False,False,,
+19254209,SAGSTUA,False,False,,
+20424362,FYRESDAL,False,False,,
+69277307,LEIRVIK,False,False,,
+49268653,STUVA / FRITIDS,False,False,,
+79247598,BJÖRKSNÄS,False,False,,
+99211621,HEMNES,False,False,,
+70367444,SONGESAND,False,False,,
+10234942,BRIMNES,True,True,10234942.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10234942-mini.glb
+40320349,SETSKOG,False,False,,
+374297,HEMNES,False,False,,
+40330862,LIERSKOGEN,False,False,,
+60447677,NORDKISA,True,True,60447677.glb,https://web-api.ikea.com/sa/en/rotera/static/models/60447677-mini.glb
+40219285,NORDLI,False,False,,
+90213078,MICKE,True,True,90213078.glb,https://web-api.ikea.com/sa/en/rotera/static/models/90213078-mini.glb
+40244751,MICKE,True,True,40244751.glb,https://web-api.ikea.com/sa/en/rotera/static/models/40244751-mini.glb
+20270802,ASKVOLL,False,False,,
+60400415,TRYSIL,False,False,,
+49277247,PLATSA,False,False,,
+39239835,NORDLI,True,True,39239835.glb,https://web-api.ikea.com/sa/en/rotera/static/models/39239835-mini.glb
+29239497,NORDLI,True,True,29239497.glb,https://web-api.ikea.com/sa/en/rotera/static/models/29239497-mini.glb
+10391324,TYSSEDAL,True,True,10391324.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10391324-mini.glb
+49248033,NORDLI,True,True,49248033.glb,https://web-api.ikea.com/sa/en/rotera/static/models/49248033-mini.glb
+70290459,BRIMNES,True,True,70290459.glb,https://web-api.ikea.com/sa/en/rotera/static/models/70290459-mini.glb
+10203610,MALM,True,True,10203610.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10203610-mini.glb
+20439472,NORDKISA,True,True,20439472.glb,https://web-api.ikea.com/sa/en/rotera/static/models/20439472-mini.glb
+30374413,HEMNES,True,True,30374413.glb,https://web-api.ikea.com/sa/en/rotera/static/models/30374413-mini.glb
+80430746,SYVDE,True,True,80430746.glb,https://web-api.ikea.com/sa/en/rotera/static/models/80430746-mini.glb
+20359984,TYSSEDAL,False,False,,
+69261882,TYSSEDAL,False,False,,
+441758,KLEPPSTAD,True,True,441758.glb,https://web-api.ikea.com/sa/en/rotera/static/models/00441758-mini.glb
+40400478,BRIMNES,True,True,40400478.glb,https://web-api.ikea.com/sa/en/rotera/static/models/40400478-mini.glb
+69127493,PAX,False,False,,
+79266110,STUVA / FRITIDS,False,False,,
+19304582,PLATSA,False,False,,
+29304586,PLATSA,False,False,,
+29320911,PAX / VINGROM,False,False,,
+69304909,PLATSA,False,False,,
+89329536,PAX / VIKEDAL,False,False,,
+90350937,TEODORES,True,True,90350937.glb,https://web-api.ikea.com/sa/en/rotera/static/models/90350937-mini.glb
+9219527,MARTIN,False,False,,
+80443904,KARLJAN,False,False,,
+40280843,NORRARYD,False,False,,
+19304209,LEIFARNE,False,False,,
+49259743,SVENBERTIL,False,False,,
+90435324,TOSSBERG,False,False,,
+90471086,GRUVBYN,False,False,,
+80403516,KARLHUGO,False,False,,
+99304762,LANEBERG / KARLJAN,False,False,,
+99304795,LANEBERG / SVENBERTIL,False,False,,
+49252181,LISABO / SVENBERTIL,False,False,,
+69305174,NORDVIKEN / NORRARYD,False,False,,
+69297292,YPPERLIG / NILSOVE,False,False,,
+49297293,TINGBY / NILSOVE,False,False,,
+59277015,MÖCKELBY / HENRIKSDAL,False,False,,
+29296906,MÖRBYLÅNGA / ODGER,False,False,,
+79277019,MÖCKELBY / ODGER,False,False,,
+14630009,INGO,False,False,,
+49335515,LINNMON / OLOV,False,False,,
+60444259,LERHAMN,False,False,,
+49229925,ÅMLIDEN / KRILLE,False,False,,
+60423105,INGATORP,False,False,,
+99304804,TOMMARYD,False,False,,
+90222407,INGATORP,False,False,,
+69325855,KLIMPEN / TORSKLINT,False,False,,
+19213582,GLASHOLM / ALEX,False,False,,
+19279177,LIXHULT,True,True,19279177.glb,https://web-api.ikea.com/sa/en/rotera/static/models/19279177-mini.glb
+9290123,EKET,False,False,,
+302291,BRUSALI,False,False,,
+10455410,KORNSJÖ,False,False,,
+60342072,REGISSÖR,False,False,,
+60389192,HAVSTA,False,False,,
+30439725,LIATORP,False,False,,
+9287192,IDÅSEN,False,False,,
+30342078,REGISSÖR,False,False,,
+105064,LIATORP,False,False,,
+30409035,LISTERBY,False,False,,
+60422549,HAVSTA,False,False,,
+70439728,LIATORP,False,False,,
+40309257,HEMNES,False,False,,
+327772,MALSJÖ,False,False,,
+30248537,SNIGLAR,True,True,30248537.glb,https://web-api.ikea.com/sa/en/rotera/static/models/30248537-mini.glb
+10248519,GULLIVER,True,True,10248519.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10248519-mini.glb
+50461230,SMÅGÖRA,True,True,50461230.glb,https://web-api.ikea.com/sa/en/rotera/static/models/50461230-mini.glb
+248567,SUNDVIK,True,True,248567.glb,https://web-api.ikea.com/sa/en/rotera/static/models/00248567-mini.glb
+39180566,STUVA / FÖLJA,False,False,,
+79267280,STUVA / FRITIDS,False,False,,
+257953,GONATT,False,False,,
+59337670,LOBERGET / SIBBEN,True,True,59337670.glb,https://web-api.ikea.com/sa/en/rotera/static/models/59337670-mini.glb
+80196357,SUNDVIK,False,False,,
+80418056,POÄNG,True,True,80418056.glb,https://web-api.ikea.com/sa/en/rotera/static/models/80418056-mini.glb
+90116553,POÄNG,False,False,,
+70253541,AGAM,True,True,70253541.glb,https://web-api.ikea.com/sa/en/rotera/static/models/70253541-mini.glb
+10441786,ÖRFJÄLL,False,False,,
+19252615,LANGUR,False,False,,
+39207716,JULES,False,False,,
+10424353,VIMUND,True,True,10424353.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10424353-mini.glb
+50365177,MAMMUT,True,True,50365177.glb,https://web-api.ikea.com/sa/en/rotera/static/models/50365177-mini.glb
+50196354,SUNDVIK,False,False,,
+30213076,MICKE,True,True,30213076.glb,https://web-api.ikea.com/sa/en/rotera/static/models/30213076-mini.glb
+40348664,YPPERLIG,False,False,,
+49128945,PÅHL,False,False,,
+50298418,FLISAT,True,True,50298418.glb,https://web-api.ikea.com/sa/en/rotera/static/models/50298418-mini.glb
+59128959,PÅHL,False,False,,
+69128992,PÅHL,False,False,,
+50171122,TROFAST,True,True,50171122.glb,https://web-api.ikea.com/sa/en/rotera/static/models/50171122-mini.glb
+99228570,TROFAST,False,False,,
+50422494,GODISHUS,False,False,,
+39252756,STUVA / FRITIDS,False,False,,
+10460888,SMÅGÖRA,True,True,10460888.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10460888-mini.glb
+20305707,BUSUNGE,False,False,,
+90269697,SUNDVIK,False,False,,
+69253047,STUVA / FRITIDS,False,False,,
+30352246,RÅSKOG,False,False,,
+50420329,FREKVENS,False,False,,
+60155602,DALFRED,True,True,60155602.glb,https://web-api.ikea.com/sa/en/rotera/static/models/60155602-mini.glb
+400550,EKEDALEN,False,False,,
+10122647,INGOLF,False,False,,
+397736,NORRARYD,False,False,,
+39184324,HENRIKSDAL,False,False,,
+30135658,GLENN,False,False,,
+60400745,YNGVAR,True,True,60400745.glb,https://web-api.ikea.com/sa/en/rotera/static/models/60400745-mini.glb
+90420332,FREKVENS,False,False,,
+40429014,NORRÅKER,False,False,,
+99323925,STENSELE,False,False,,
+90400517,EKEDALEN,False,False,,
+368814,NORDVIKEN,True,True,368814.glb,https://web-api.ikea.com/sa/en/rotera/static/models/00368814-mini.glb
+20399777,NISSAFORS,True,True,20399777.glb,https://web-api.ikea.com/sa/en/rotera/static/models/20399777-mini.glb
+20463056,RÅSHULT,False,False,,
+70303720,SUNNERSTA,False,False,,
+20281631,RISATORP,False,False,,
+30240348,BEKVÄM,True,True,30240348.glb,https://web-api.ikea.com/sa/en/rotera/static/models/30240348-mini.glb
+58487,FLYTTA,False,False,,
+80334924,KUNGSFORS,True,True,80334924.glb,https://web-api.ikea.com/sa/en/rotera/static/models/80334924-mini.glb
+40201916,STENSTORP,False,False,,
+20391658,TORNVIKEN,False,False,,
+19241537,POÄNG,False,False,,
+29151296,SÖDERHAMN,False,False,,
+49151276,SÖDERHAMN,False,False,,
+49191705,FÄRLÖV,False,False,,
+29125410,NORSBORG,False,False,,
+89256894,LIDHULT,False,False,,
+49270260,LANDSKRONA,True,True,49270260.glb,https://web-api.ikea.com/sa/en/rotera/static/models/49270260-mini.glb
+39286558,HYLLIS,False,False,,
+60364295,OLAUS,True,True,60364295.glb,https://web-api.ikea.com/sa/en/rotera/static/models/60364295-mini.glb
+10261129,FINNBY,False,False,,
+49302874,IVAR,False,False,,
+9287413,BILLY / OXBERG,False,False,,
+40415465,LOMMARP,False,False,,
+69281804,BILLY / OXBERG,False,False,,
+79281790,BILLY / OXBERG,False,False,,
+99020476,BILLY / GNEDBY,False,False,,
+70466496,LJUV,False,False,,
+10351441,LUNNARP,False,False,,
+10452628,NYBODA,False,False,,
+404204,HAVSTA,False,False,,
+20400276,TRULSTORP,False,False,,
+50087072,LIATORP,False,False,,
+20342074,REGISSÖR,False,False,,
+40197486,TOFTERYD,False,False,,
+30260807,ARKELSTORP,False,False,,
+70342533,FLOTTEBO,False,False,,
+433895,LINDVED,False,False,,
+60428344,FREKVENS,False,False,,
+20452637,NYBODA,False,False,,
+70455412,KORNSJÖ,False,False,,
+386097,DELAKTIG,False,False,,
+40173065,LIATORP,False,False,,
+10297656,LISABO,False,False,,
+80270125,LÖVBACKEN,False,False,,
+29241933,NORSBORG,False,False,,
+19325457,HÄSSELBY,False,False,,
+79135751,SÖDERHAMN,False,False,,
+40446985,GENEVAD,False,False,,
+79284468,SÖDERHAMN,False,False,,
+30451067,GAMLARP,False,False,,
+29277960,VALLENTUNA,False,False,,
+39305528,KIVIK,False,False,,
+99292047,LIDHULT,False,False,,
+70303428,VITTSJÖ,False,False,,
+10302295,BRUSALI,False,False,,
+9305247,PLATSA,False,False,,
+59197981,BESTÅ,False,False,,
+59184337,BRIMNES,True,True,59184337.glb,https://web-api.ikea.com/sa/en/rotera/static/models/59184337-mini.glb
+9068316,BESTÅ,False,False,,
+9265883,HAVSTA,False,False,,
+60239715,STOCKHOLM,False,False,,
+60327774,MALSJÖ,False,False,,
+39283003,BROR,True,True,39283003.glb,https://web-api.ikea.com/sa/en/rotera/static/models/39283003-mini.glb
+90214308,MICKE,True,True,90214308.glb,https://web-api.ikea.com/sa/en/rotera/static/models/90214308-mini.glb
+19128961,PÅHL,False,False,,
+19222299,KALLAX,False,False,,
+60214183,MALM,False,False,,
+69162599,KULLABERG,False,False,,
+361940,INGATORP,False,False,,
+19022808,BEKANT,False,False,,
+60245721,HEMNES,False,False,,
+19281024,IDÅSEN,False,False,,
+69023612,SKÅLBERG / SPORREN,False,False,,
+90325518,KULLABERG,True,True,90325518.glb,https://web-api.ikea.com/sa/en/rotera/static/models/90325518-mini.glb
+89303046,ÖRFJÄLL,False,False,,
+29208194,FLINTAN / NOMINELL,False,False,,
+40238712,LILLHÖJDEN,False,False,,
+70308685,ODGER,False,False,,
+70261150,MARKUS,False,False,,
+90363553,JÄRVFJÄLLET,False,False,,
+99275627,JÄRVFJÄLLET,False,False,,
+10255307,FEJAN,True,True,10255307.glb,https://web-api.ikea.com/sa/en/rotera/static/models/10255307-mini.glb
+80267137,VÄDDÖ,False,False,,
+50312424,INNAMO,False,False,,
+60151840,LÄCKÖ,True,True,60151840.glb,https://web-api.ikea.com/sa/en/rotera/static/models/60151840-mini.glb
+40160478,LÄCKÖ,False,False,,
+50313094,FALHOLMEN,False,False,,
+10386501,SJÄLLAND,False,False,,
+50339206,MASTHOLMEN,False,False,,
+410747,HUSARÖ,False,False,,
+9227532,ÄPPLARÖ,False,False,,
+9219278,KUNGSHOLMEN,False,False,,
+59303665,SOLLERÖN,False,False,,
+9251961,HAVSTEN,False,False,,
+89260075,ÄPPLARÖ,False,False,,
+99258005,KUNGSHOLMEN,False,False,,
+49251983,HAVSTEN,False,False,,
+99285928,SOLLERÖN,False,False,,
+49267286,HAVSTEN,False,False,,
+40259511,VÄDDÖ,False,False,,
+60240035,ASKHOLMEN,False,False,,
+80321021,ASKHOLMEN,False,False,,
+29262435,SJÄLLAND,False,False,,
+90313092,FALHOLMEN,False,False,,
+70419787,ÄPPLARÖ,False,False,,
+29265014,SJÄLLAND,False,False,,
+29267659,SJÄLLAND,False,False,,
+39265481,SJÄLLAND,False,False,,

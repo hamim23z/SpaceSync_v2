@@ -27,7 +27,7 @@ warnings.simplefilter("ignore")
 
 AGENTS = [STYLE_AGENT, BUDGET_AGENT, LAYOUT_AGENT]
 METRICS = [
-    "items_placed", "utilization", "util_in_band", "collision_rate", "empty_round_rate", "veto_rate", "invalid_pick_rate", "walkway_connectivity", "style_similarity", "under_budget", "budget_used_frac"
+    "items_placed", "utilization", "util_in_band", "collision_rate", "empty_round_rate", "veto_rate", "invalid_pick_rate", "walkway_connectivity", "style_similarity", "under_budget", "budget_used_frac",
     ]
 
 class SpaceSyncTask(PettingZooClass):
@@ -55,7 +55,6 @@ class SpaceSyncTask(PettingZooClass):
 
         return make
 
-    #benchmarl stuff setup - just simple functions i found that can help us
     def supports_continuous_actions(self):
         return False
 
@@ -74,8 +73,7 @@ class SpaceSyncTask(PettingZooClass):
     def env_name(self):
         return "spacesync"
 
-
-def build_experiment(algo, train_df, timesteps, seed, env_kwargs, sequential=False):
+def build_experiment(algo, train_df, timesteps, seed, env_kwargs, sequential=False, n_envs=4, save_folder=None):
     task = SpaceSyncTask(train_df, env_kwargs, sequential)
     algo_cfg = (MappoConfig if algo == "mappo" else IppoConfig).get_from_yaml()
     cfg = ExperimentConfig.get_from_yaml()
@@ -84,7 +82,11 @@ def build_experiment(algo, train_df, timesteps, seed, env_kwargs, sequential=Fal
     cfg.train_device = "cpu"
     cfg.buffer_device = "cpu"
     cfg.on_policy_collected_frames_per_batch = frames_per_batch
-    cfg.on_policy_n_envs_per_worker = 4
+    cfg.on_policy_n_envs_per_worker = n_envs
+    
+    if save_folder is not None:
+        cfg.save_folder = str(save_folder)
+    
     cfg.on_policy_minibatch_size = 128
     cfg.max_n_frames = int(math.ceil(timesteps / frames_per_batch) * frames_per_batch)
     cfg.evaluation = False
@@ -103,6 +105,17 @@ def build_experiment(algo, train_df, timesteps, seed, env_kwargs, sequential=Fal
         config=cfg,
     )
 
+def load_saved_policy(path, catalog_df):
+    import tempfile
+    saved = torch.load(path, map_location="cpu")
+    exp = build_experiment(
+        saved["algo"], catalog_df, 1200, saved["seed"], saved["env_kwargs"], saved["sequential"],
+        n_envs=1, save_folder=tempfile.mkdtemp(prefix="spacesync_load_"),
+    )
+    exp.policy.load_state_dict(saved["state_dict"])
+    policy = exp.policy
+    exp.close()
+    return policy, saved
 
 @torch.no_grad()
 def pick_actions(policy, obs, deterministic=True):
@@ -114,7 +127,6 @@ def pick_actions(policy, obs, deterministic=True):
     with set_exploration_type(mode):
         out = policy(td)
     return {a: int(out[a]["action"].reshape(-1)[0]) for a in AGENTS}
-
 
 def evaluate_on_heldout(experiment, test_df, n_episodes, env_kwargs, deterministic=True, seed0=50_000, sequential=False):
     policy = experiment.policy
@@ -132,7 +144,6 @@ def evaluate_on_heldout(experiment, test_df, n_episodes, env_kwargs, determinist
         rows.append(row)
     return pd.DataFrame(rows)
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", choices=["ippo", "mappo"], default="ippo")
@@ -144,9 +155,10 @@ def main():
     ap.add_argument("--eval-episodes", type=int, default=200)
     ap.add_argument("--budget", type=float, default=2000.0)
     ap.add_argument("--room-size", type=int, default=15, help="grid is room-size x room-size cells of 30 cm (try 10)")
-    ap.add_argument("--mask-items", action="store_true", help="swap an alread bought item for the next item")
+    ap.add_argument("--mask-items", action="store_true", help="swap an already-bought pick for the next available item")
     ap.add_argument("--standing-cap", action="store_true", help="price limit is shared and visible to all agents")
     ap.add_argument("--sequential", action="store_true", help="turn-based game: budget, then style, then layout (return is NOT comparable with the old game)")
+    ap.add_argument("--save", default=None, help="keep the trained agents in <name>.pt (needed to use them on the website)")
     ap.add_argument("--collision-pen", type=float, default=2.0)
     ap.add_argument("--empty-pen", type=float, default=0.5)
     args = ap.parse_args()
@@ -167,6 +179,15 @@ def main():
     experiment = build_experiment(args.algo, train_df, args.timesteps, args.seed, env_kwargs, args.sequential)
     experiment.run()
 
+    if args.save:
+        out = Path(args.save).with_suffix(".pt")
+        torch.save(
+            dict(algo=args.algo, seed=args.seed, sequential=args.sequential, env_kwargs=env_kwargs,
+                 state_dict=experiment.policy.state_dict()),
+            out,
+        )
+        print(f"saved the trained agents to {out}")
+
     name = args.algo.upper()
     res = {
         f"{name} greedy": evaluate_on_heldout(experiment, test_df, args.eval_episodes, env_kwargs, deterministic=True, sequential=args.sequential),
@@ -174,7 +195,6 @@ def main():
     }
     print(f"\nHELD-OUT items, {args.eval_episodes} episodes, train seed {args.seed}, room {args.room_size}x{args.room_size}")
     print(pd.DataFrame({k: v.mean() for k, v in res.items()}).round(3).to_string())
-
 
 if __name__ == "__main__":
     main()

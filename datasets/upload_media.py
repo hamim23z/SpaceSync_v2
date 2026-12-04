@@ -35,7 +35,7 @@ def load_env(path=ROOT / ".env"):
         for line in path.read_text().splitlines():
             if "=" in line and not line.strip().startswith("#"):
                 key, value = line.split("=", 1)
-                os.environ.setdefault(key.strip(), value.strip().strip('"'))
+                os.environ.setdefault(key.strip(), value.strip().strip("\"'"))  # allow "x" or 'x'
 
 
 def already_uploaded(base, headers, prefix):

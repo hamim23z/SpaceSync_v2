@@ -2,22 +2,47 @@ from collections import deque
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from api import agent_engine
 from api.catalog_api import catalog as catalog_endpoint
 
 CSV = Path(__file__).resolve().parents[1] / "datasets" / "catalog.csv"
 CELL_CM = 30
 TARGET_ITEMS = 5
-MAX_PRICE_FRAC = 0.6 #no single piece may cost more than 60% of the budget
+MAX_PRICE_FRAC = 0.6
 UTIL_BAND = (0.25, 0.45)
 STYLES = ["modern", "cozy", "minimal", "classic"]
 
 app = FastAPI(title="SpaceSync layout API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
-app.get("/catalog")(catalog_endpoint)
+IMG_DIR = Path(__file__).resolve().parents[1] / "datasets" / "item_images"
+IMG_DIR.mkdir(exist_ok=True)
+app.mount("/item-images", StaticFiles(directory=IMG_DIR), name="item-images")
 
+MODEL_DIR = Path(__file__).resolve().parents[1] / "datasets" / "item_models"
+MODEL_DIR.mkdir(exist_ok=True)
+app.mount("/item-models", StaticFiles(directory=MODEL_DIR), name="item-models")
+
+def model_url(request: Request, item_id) -> str | None:
+    if (MODEL_DIR / f"{item_id}.glb").exists():
+        return f"{str(request.base_url).rstrip('/')}/item-models/{item_id}.glb"
+    return None
+
+def image_url(request: Request, item_id) -> str | None:
+    if (IMG_DIR / f"{item_id}.jpg").exists():
+        return f"{str(request.base_url).rstrip('/')}/item-images/{item_id}.jpg"
+    return None
+
+@app.get("/catalog")
+def catalog(request: Request, room_type: str):
+    items = catalog_endpoint(room_type)
+    for it in items:
+        it["image_url"] = image_url(request, it["item_id"])
+        it["model_url"] = model_url(request, it["item_id"])
+    return items
 
 class RoomRequest(BaseModel):
     widthCm: float
@@ -72,7 +97,6 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
             break
         if r.category in used or spend + r.price_usd > req.budgetUsd:
             continue
-        
         w0 = int(_clamp(round(r.depth_cm / CELL_CM), 1, max_cells))
         h0 = int(_clamp(round(r.width_cm / CELL_CM), 1, max_cells))
         spot = None
@@ -101,7 +125,10 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
                 price_usd=float(r.price_usd), style=r.style_tag, height_cm=float(r.height_cm),
             )
         )
+    return package(req, "rules", rows, cols, grid, door, placed, 0.0)
 
+def package(req, engine, rows, cols, grid, door, placed, collision_rate):
+    spend = float(sum(p["price_usd"] for p in placed))
     util = float(grid.mean())
     walk = _reach_frac(grid, door)
     style_sim = float(np.mean([1.0 if p["style"] == req.theme else 0.1 / 0.7 for p in placed])) if placed else 0.0
@@ -109,7 +136,7 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
     band = 1.0 if lo <= util <= hi else max(0.0, 1.0 - (lo - util if util < lo else util - hi) / 0.25)
     over = max(0.0, spend - req.budgetUsd) / req.budgetUsd
     return {
-        "engine": "rules",
+        "engine": engine,
         "room": {"rows": rows, "cols": cols, "cell_cm": CELL_CM},
         "theme": req.theme,
         "budget_usd": req.budgetUsd,
@@ -124,10 +151,38 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
             "utilization": util,
             "walkway_connectivity": walk,
             "style_similarity": style_sim,
-            "collision_rate": 0.0,
+            "collision_rate": collision_rate,
         },
     }
 
+def build_agent_layout(req: RoomRequest) -> dict:
+    out = agent_engine.run_agent(req)
+    rows, cols = out["rows"], out["cols"]
+    grid = np.zeros((rows, cols), dtype=np.int8)
+    for p in out["placed"]:
+        grid[p["x"] : p["x"] + p["w"], p["y"] : p["y"] + p["h"]] = 1
+    res = package(req, "agents", rows, cols, grid, (rows - 1, cols // 2), out["placed"], out["collision_rate"])
+    res["agent"] = out["agent_label"]
+    return res
+
+def with_photos(request: Request, res: dict) -> dict:
+    for it in res["items"]:
+        it["image_url"] = image_url(request, it["item_id"])
+        it["model_url"] = model_url(request, it["item_id"])
+    return res
+
 @app.post("/layout")
-def layout(req: RoomRequest):
-    return build_layout(req, pd.read_csv(CSV))
+def layout(req: RoomRequest, request: Request):
+    return with_photos(request, layout(req))
+
+def layout(req: RoomRequest) -> dict:
+    reason = agent_engine.unavailable_reason(req)
+    if reason is None:
+        try:
+            return build_agent_layout(req)
+        except Exception as e:
+            reason = f"the agent failed ({type(e).__name__}: {e})"
+    print(f"[layout] using the hand-coded rules because {reason}")
+    out = build_layout(req, pd.read_csv(CSV))
+    out["fallback_reason"] = reason
+    return out

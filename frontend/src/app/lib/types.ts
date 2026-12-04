@@ -23,6 +23,8 @@ export interface PlacedItem {
   price_usd: number;
   style: StyleTag;
   height_cm?: number;
+  image_url?: string | null;
+  model_url?: string | null;
 }
 
 export interface AgentScores {
@@ -35,12 +37,15 @@ export interface LayoutMetrics {
   utilization: number;
   walkway_connectivity: number;
   style_similarity: number;
-  collision_rate: number; //illegal placements
+  collision_rate: number;
 }
 
 export interface LayoutResult {
   source: "mock" | "api";
   engine?: "rules" | "agents";
+  fallback_reason?: string;
+  agent?: string;
+  edited?: boolean;
   room: { rows: number; cols: number; cell_cm: number };
   theme: StyleTag;
   budget_usd: number;
@@ -60,4 +65,6 @@ export interface CatalogItem {
   width_cm: number;
   depth_cm: number;
   height_cm: number;
+  image_url?: string | null;
+  model_url?: string | null;
 }

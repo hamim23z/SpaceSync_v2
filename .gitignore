@@ -14,3 +14,8 @@ __pycache__/
 environment/ippo_*/
 environment/mappo_*/
 environment/ppo_room10_*.zip
+
+#images and models
+datasets/item_images
+datasets/item_models
+datasets/probe_debug

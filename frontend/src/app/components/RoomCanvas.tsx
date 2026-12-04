@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useMemo } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import { buildFurniture, buildRoomShell, roomSizeM } from "../lib/scene";
+import { buildFurniture, buildRoomShell, faceCutoutsToCamera, roomSizeM } from "../lib/scene";
 import type { LayoutResult } from "../lib/types";
 
 /**
@@ -66,6 +66,11 @@ function CameraRig({ width, depth }: { width: number; depth: number }) {
   return null;
 }
 
+function FaceCamera({ furniture }: { furniture: THREE.Object3D }) {
+  useFrame(({ camera }) => faceCutoutsToCamera(furniture, camera));
+  return null;
+}
+
 export default function RoomCanvas({ layout }: { layout: LayoutResult }) {
   const shell = useMemo(() => buildRoomShell(layout), [layout]);
   const furniture = useMemo(() => buildFurniture(layout), [layout]);
@@ -86,6 +91,7 @@ export default function RoomCanvas({ layout }: { layout: LayoutResult }) {
       />
       <primitive object={shell} />
       <primitive object={furniture} />
+      <FaceCamera furniture={furniture} />
       {layout.items.map((p) => (
         <Label
           key={p.item_id}

@@ -20,7 +20,7 @@ export default function ArViewer({ layout }: { layout: LayoutResult }) {
   const [glb, setGlb] = useState<{ url: string; layout: LayoutResult } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // load the <model-viewer> web component (browser only)
+  //load the <model-viewer> web component (browser only)
   useEffect(() => {
     import("@google/model-viewer")
       .then(() => setViewerReady(true))
@@ -33,7 +33,9 @@ export default function ArViewer({ layout }: { layout: LayoutResult }) {
     (async () => {
       try {
         const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
-        const buffer = await new GLTFExporter().parseAsync(buildArGroup(layout), { binary: true });
+        const group = buildArGroup(layout);
+        await group.userData.ready;
+        const buffer = await new GLTFExporter().parseAsync(group, { binary: true });
         if (cancelled) return;
         url = URL.createObjectURL(new Blob([buffer as ArrayBuffer], { type: "model/gltf-binary" }));
         setGlb({ url, layout });

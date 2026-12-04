@@ -1,12 +1,12 @@
 import { formatUsd } from "../lib/units";
 import type { LayoutResult } from "../lib/types";
 
-/** One card per agent, so the "split across specialists" idea is visible on screen. */
 export default function AgentScores({ layout }: { layout: LayoutResult }) {
   const { scores, metrics } = layout;
+  const suffix = layout.engine === "rules" || layout.engine === "agents" ? "" : " agent";
   const cards = [
     {
-      name: "Layout agent",
+      name: `Layout${suffix}`,
       score: scores.layout,
       color: "bg-blue-500",
       detail: `${Math.round(metrics.utilization * 100)}% of the floor used · ${Math.round(
@@ -14,13 +14,13 @@ export default function AgentScores({ layout }: { layout: LayoutResult }) {
       )}% walkable from the door`,
     },
     {
-      name: "Style agent",
+      name: `Style${suffix}`,
       score: scores.style,
       color: "bg-amber-500",
       detail: `${Math.round(metrics.style_similarity * 100)}% match with the “${layout.theme}” theme`,
     },
     {
-      name: "Budget agent",
+      name: `Budget${suffix}`,
       score: scores.budget,
       color: "bg-emerald-500",
       detail: `${formatUsd(layout.spend_usd)} of ${formatUsd(layout.budget_usd)}${

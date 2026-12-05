@@ -1,0 +1,15 @@
+# Keep the API image small: leave out everything the server doesn't read.
+.git
+frontend
+v1
+**/__pycache__
+**/*.pyc
+datasets/ikea_us_2025
+datasets/partnet_anno_system-master
+datasets/*.csv
+!datasets/catalog.csv
+environment/v1_archive
+environment/results
+environment/ppo_room10*.zip
+environment/ppo_living_room*.zip
+environment/ppo_seq_test.zip

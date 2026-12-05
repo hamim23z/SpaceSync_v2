@@ -7,11 +7,12 @@ create table if not exists catalog (
   tier                  text    not null,           -- budget | mid | premium | all
   item_id               bigint  not null,
   name                  text    not null,
-  category              text,
+  category              text,                     -- the slot, capitalized (e.g. 'Vanity')
+  ikea_category         text,                     -- IKEA's own top-level category
   product_type          text,
   description           text,
   price_usd             numeric(10,2) not null check (price_usd > 0),
-  price_sar             numeric(10,2) not null check (price_sar > 0),
+  price_sar             numeric(10,2) check (price_sar > 0),  -- empty for US items
   width_cm              numeric(7,1)  not null check (width_cm > 0),
   depth_cm              numeric(7,1)  not null check (depth_cm > 0),
   height_cm             numeric(7,1)  not null check (height_cm > 0),
@@ -23,6 +24,7 @@ create table if not exists catalog (
   size_note             text,
   other_colors          boolean not null default false,
   link                  text,
+  source                text,                     -- ikea_us_2025
   primary key (room_type, item_id)                  -- the same item can appear in 2 rooms (bookcases)
 );
 

@@ -19,3 +19,9 @@ environment/ppo_room10_*.zip
 datasets/item_images
 datasets/item_models
 datasets/probe_debug
+
+#raw IKEA US download (50 MB), get it with: python datasets/download_us_dataset.py
+/datasets/ikea_us_2025/
+
+#secrets (Supabase keys)
+.env

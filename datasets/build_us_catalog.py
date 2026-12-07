@@ -11,12 +11,16 @@
 #         datasets/catalog.csv          (the curated catalog the env, API and website use)
 
 import re
+import sys
 import unicodedata
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from catalog import STYLES
+
+CATALOG = Path("datasets/catalog.csv")
 
 RAW = "datasets/ikea_us_2025/products-us.jsonl"
 CM_PER_INCH = 2.54
@@ -199,12 +203,21 @@ def inches(token):
         if ch in token:
             whole = token.replace(ch, "").strip()
             return (float(whole) if whole else 0.0) + val
-    m = re.fullmatch(r"(\d*?)(\d{1,2})/(\d+)", token)
+    if re.fullmatch(r"\d+ \d+/\d+", token):  # '15 3/4' (some titles put a space)
+        whole, frac = token.split()
+        return float(whole) + inches(frac)
+    m = re.fullmatch(r"(\d*)/(\d+)", token)
     if m:
-        whole, num, den = m.group(1), int(m.group(2)), int(m.group(3))
-        if num >= den:  # e.g. '1011/16': numerator is the last digit only
-            whole, num = whole + m.group(2)[:-1], int(m.group(2)[-1])
-        return (float(whole) if whole else 0.0) + num / den
+        # IKEA writes 32 3/8 as '323/8', so the whole number and the numerator are glued
+        # together. The numerator is smaller than the denominator, so try a 2-digit one
+        # first ('1011/16' -> 10 11/16), then 1 digit ('707/8' -> 70 7/8, not 7 07/8).
+        digits, den = m.group(1), int(m.group(2))
+        for n in (2, 1):
+            num = digits[-n:]
+            if len(digits) >= n and not num.startswith("0") and int(num) < den:
+                whole = digits[:-n]
+                return (float(whole) if whole else 0.0) + int(num) / den
+        return None
     return float(token) if re.fullmatch(r"\d+(\.\d+)?", token) else None
 
 
@@ -297,6 +310,7 @@ print("Saved datasets/catalog_us_full.csv")
 # items for each (tier, style) pair, closest to that group's median price.
 # That guarantees every style shows up wherever the data has it.
 # ---------------------------------------------------------------------------
+sized = df.copy()  # every row with its sizes, before near-duplicates are dropped
 # Same product in another colour is a near-duplicate; keep one per name + type + style.
 df = df.sort_values("price_usd").drop_duplicates(["room_type", "slot", "name", "product_type", "style_tag"])
 
@@ -319,9 +333,23 @@ columns = [
     "price_usd", "price_sar", "width_cm", "depth_cm", "height_cm", "height_imputed",
     "style_tag", "style_source", "size_from_description", "size_note", "other_colors", "link", "source",
 ]
+# Keep the items already in catalog.csv, so their ids (and the photos and 3D models saved
+# under those ids) stay the same, and only refresh their sizes. Picking afresh can swap an
+# item for the same product in another colour. Pass --new-picks to pick from scratch.
+if CATALOG.exists() and "--new-picks" not in sys.argv:
+    kept = pd.read_csv(CATALOG)
+    size_cols = ["width_cm", "depth_cm", "height_cm", "height_imputed", "size_from_description", "size_note"]
+    sized["size_from_description"] = sized["size_source"].eq("title")
+    sized["size_note"] = sized["size_source"].fillna("") + np.where(sized["size_imputed"], "; some sizes filled from slot median", "")
+    fresh = sized.drop_duplicates(["room_type", "item_id"]).set_index(["room_type", "item_id"])[size_cols]
+    kept = kept.set_index(["room_type", "item_id"])
+    found = kept.index.isin(fresh.index)
+    kept.loc[found, size_cols] = fresh.loc[kept.index[found]].values
+    print(f"Kept the {len(kept)} rows already in catalog.csv; refreshed sizes for {found.sum()} of them")
+    cat = kept.reset_index()
 cat = cat[columns].sort_values(["room_type", "slot", "price_usd"])
 assert not cat.duplicated(["room_type", "item_id"]).any()
-cat.to_csv("datasets/catalog.csv", index=False)
+cat.to_csv(CATALOG, index=False)
 
 print(f"\nSaved {len(cat)} rows ({cat['item_id'].nunique()} unique items) to datasets/catalog.csv\n")
 print(cat.groupby("room_type").agg(items=("item_id", "count"), slots=("slot", "nunique"),

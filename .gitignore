@@ -14,6 +14,7 @@ __pycache__/
 environment/ippo_*/
 environment/mappo_*/
 environment/ppo_room10_*.zip
+environment/ppo_seq_s1_retrain.zip
 
 #images and models
 datasets/item_images

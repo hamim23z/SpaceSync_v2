@@ -49,7 +49,11 @@ function fitModel(model: THREE.Object3D, sizeX: number, sizeY: number, sizeZ: nu
   box.setFromObject(wrap);
   const size = box.getSize(new THREE.Vector3());
   const ratio = size.y / sizeY;
-  if (ratio < 0.7 || ratio > 1.43) wrap.scale.setScalar(sizeY / size.y);
+  // Fix the height only if it's far off, then shrink (never stretch) so the model also fits
+  // inside its footprint on the floor plan instead of poking into neighbours or walls.
+  let s = ratio < 0.7 || ratio > 1.43 ? sizeY / size.y : 1;
+  s = Math.min(s, (sizeX * 1.05) / size.x, (sizeZ * 1.05) / size.z);
+  wrap.scale.setScalar(s);
   wrap.updateMatrixWorld(true);
   box.setFromObject(wrap);
   const c = box.getCenter(new THREE.Vector3());
@@ -230,10 +234,11 @@ export function buildFurniture(layout: LayoutResult, withEdges = true, faceCamer
 
         let ph = sizeY;
         let pw = ph * cut.aspect;
-        const diag = Math.hypot(sizeX, sizeZ) * 1.25;
-        if (pw > diag) {
-          ph *= diag / pw;
-          pw = diag;
+        // The photo card turns to face the camera, so keep it no wider than the footprint.
+        const maxW = Math.max(sizeX, sizeZ);
+        if (pw > maxW) {
+          ph *= maxW / pw;
+          pw = maxW;
         }
         const tex = new THREE.CanvasTexture(cut.canvas);
         tex.colorSpace = THREE.SRGBColorSpace;

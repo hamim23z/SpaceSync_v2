@@ -92,7 +92,6 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
     grid = np.zeros((rows, cols), dtype=np.int8)
     door = (rows - 1, cols // 2)
     door_cells = {door, (rows - 2, cols // 2)}
-    max_cells = max(1, min(rows, cols) // 2)
 
     items = df[df["room_type"] == req.roomType].copy()
     items["sim"] = np.where(items["style_tag"] == req.theme, 1.0, 0.1 / 0.7)
@@ -110,8 +109,10 @@ def build_layout(req: RoomRequest, df: pd.DataFrame) -> dict:
             break
         if r.category in used or spend + r.price_usd > req.budgetUsd:
             continue
-        w0 = int(_clamp(round(r.depth_cm / CELL_CM), 1, max_cells))
-        h0 = int(_clamp(round(r.width_cm / CELL_CM), 1, max_cells))
+        # Real size in grid cells. (This used to be capped at half the room, which squeezed
+        # a 137x191 cm bed into 150x150 cm; now an item that doesn't fit is simply skipped.)
+        w0 = max(1, round(r.depth_cm / CELL_CM))
+        h0 = max(1, round(r.width_cm / CELL_CM))
         spot = None
         for rotated in (False, True):
             w, h = (h0, w0) if rotated else (w0, h0)

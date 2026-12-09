@@ -13,11 +13,14 @@
 #
 # Run from the project folder:  python datasets/upload_media.py
 # Re-running is safe: files already in the bucket are skipped.
+# After replacing photos (e.g. datasets/fetch_dataset_images.py), overwrite them with:
+#   python datasets/upload_media.py --force-images
 # It also writes datasets/media_manifest.json (which items have a photo / a 3D model),
 # which the API reads to know which links exist.
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import requests
@@ -60,10 +63,11 @@ def main():
         raise SystemExit("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env first (see the top of this file).")
     headers = {"Authorization": f"Bearer {key}", "apikey": key}
 
+    force = {"images"} if "--force-images" in sys.argv else set()
     manifest = {}
     for folder, (local_dir, ext, mime) in FOLDERS.items():
         files = sorted(local_dir.glob(f"*{ext}")) if local_dir.exists() else []
-        done = already_uploaded(base, headers, folder)
+        done = set() if folder in force else already_uploaded(base, headers, folder)
         uploaded = 0
         for f in files:
             if f.name not in done:
